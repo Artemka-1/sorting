@@ -21,14 +21,14 @@ def process_directory(source_dir: Path, dest_dir: Path, executor: ThreadPoolExec
 
 def main():
     if len(sys.argv) < 2:
-        print("Использование: python sorter.py <source_dir> [dest_dir]")
+        print("Використання: python sorter.py <source_dir> [dest_dir]")
         sys.exit(1)
 
     source = Path(sys.argv[1])
     dest = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("dist")
 
     if not source.exists():
-        print(f"Ошибка: дериктории {source} не существует")
+        print(f"Помилка: директорії {source} не існує.")
         sys.exit(1)
 
     dest.mkdir(parents=True, exist_ok=True)
@@ -36,7 +36,7 @@ def main():
     with ThreadPoolExecutor(max_workers=8) as executor:
         process_directory(source, dest, executor)
 
-    print(f"Все скопированно в {dest}")
+    print(f"Все скопійовано до {dest}")
 
 if __name__ == "__main__":
     main()
